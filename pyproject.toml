@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "policy-rag"
+version = "0.1.0"
+description = "Policy RAG v1"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "pydantic-settings",
+  "python-dotenv",
+  "openai>=1.0",
+  "pymilvus>=2.4",
+  "torch",
+  "transformers>=4.40",
+  "sentencepiece",
+  "numpy",
+  "tqdm",
+  "typer",
+  "datasets>=2.0",
+  "unstructured[pdf]",
+  "pix2text[multilingual]",
+  "pix2tex[api]",
+  "langchain-core>=0.2",
+]
+
+[project.scripts]
+ingest-worker = "ingest_worker.main:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
